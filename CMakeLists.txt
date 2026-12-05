@@ -10,4 +10,6 @@ add_executable(board_games
         BoardGame_Framework.h
         main.cpp
         XO_Game.cpp
-        XO_Game.h)
+        XO_Game.h
+        MemoryXO_Game.cpp
+        MemoryXO_Game.h)
