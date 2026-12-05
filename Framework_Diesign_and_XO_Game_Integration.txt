@@ -1,0 +1,40 @@
+Board Game Framework Overview & Core Classes
+
+The framework (BoardGame_Framework.h inside namespace bgf) is a group of classes built around separation of responsibilities so that if we want to add a new game or change something, we do not have to rewrite everything from scratch. Each class handles its own job, and we can easily add new games using OOP principles like inheritance, polymorphism (virtual and override), and templates without modifying BoardGame_Framework.h or inheriting from GameEngine<T>. Also, board and AI logic contain zero std::cin or std::cout so everything stays clean and separated from the screen. 
+First, Move<T> represents a single player move with (x, y) coordinates and symbol, and also has an optional origin (std::optional<std::pair<int, int>>) for games where pieces move from one cell to another (checked with has_origin() and accessed with get_origin()). 
+The main framework is divided into four core parts:
+
+1. Board<T>
+
+Board<T> is an abstract base class responsible for the game grid and rules. It defines the general board structure, updates the state, checks win/lose/draw conditions, and supports simulation or display without doing direct console I/O—that part is left to the UI. 
+• Protected members: rows, columns, the 2D board grid, and n_moves. 
+• Mandatory pure virtual functions: Any subclass must override update_board(), is_win(), and is_draw() so we can instantiate an object. 
+• Optional virtual functions: Depending on what the game or AI needs, we can override is_lose(), game_is_over(), undo_move(), clone() (returning std::unique_ptr<Board<T>>), get_valid_moves(), and get_display_matrix(). 
+
+2. Player<T> (and RandomPlayer<T>)
+
+Player<T> represents a player and how they choose a move—whether the player is human, random computer, or AI—while giving them a read-only pointer (boardPtr) to view the current board and letting non-human players pick moves automatically. 
+• Key elements: The PlayerType enum (HUMAN, RANDOM, AI), protected fields (name, symbol, type, boardPtr), getters (get_name(), get_symbol(), get_type(), get_board_ptr()), set_board_ptr(), and the virtual choose_move() function returning std::optional<Move<T>>. 
+• Built-in RandomPlayer<T>: Instead of rewriting random move selection in every game, the framework provides RandomPlayer<T> as a child class of Player<T>. It accesses the board through get_board_ptr(), gets available moves via get_valid_moves(), picks one randomly using std::mt19937, and returns it as a Move<T>. 
+
+3. UI<T> and ConsoleUI<T>
+
+UI<T> is an abstract class responsible for displaying the game and taking human input, rather than handling game rules—it specifies what operations any user interface must provide through pure virtual functions like display_message(), display_board_matrix(), setup_players(), and get_human_move(). 
+• ConsoleUI<T>: Inherits from UI<T> to give a ready-made console implementation for printing messages, formatting the ASCII grid, and asking for player names and types. 
+• GUI decoupling: In a GUI build, we reuse the same board, players, and engine while skipping ConsoleUI—the GUI talks directly to GameEngine<T>, so we do not need an XO_GUI class inheriting from UI<T> in the Windows GUI example. 
+
+4. GameEngine<T>
+
+GameEngine<T> is the main engine responsible for managing turns, running the game, and checking the result. It tracks current_turn, status (using GameStatus: IN_PROGRESS, WIN, LOSE, DRAW), and status_message, supporting both sequential console execution (run()) and event-driven GUI updates (submit_move() and step_ai()). 
+• Key members and methods: Smart pointers (std::shared_ptr) for the board, players, and UI; query methods like get_board(), get_current_player(), get_status(), and get_status_message(); and control methods submit_move() and step_ai(). 
+Extending the Framework: The X-O Example
+To build X-O without touching BoardGame_Framework.h, we created three classes that extend the framework: 
+1. XOBoard: Inherits from bgf::Board<char> to represent a 3 \times 3 character grid (BLANK = ' '). It implements update_board() and undo_move() (updating n_moves), checks wins and draws with is_win() and is_draw(), clones the board using clone(), and returns available moves with get_valid_moves(). 
+2. XOMinimaxPlayer: Inherits from bgf::Player<char> (PlayerType::AI) to pick smart moves via tree search on a cloned board (board->clone()), undoing each simulated move with undo_move() so the real board is not affected. Inside, it uses opponent_symbol() to get the opponent's mark and minimax() to evaluate states across depth by alternating maximizing and minimizing turns. 
+3. XOConsoleUI: Inherits from bgf::ConsoleUI<char> to set up players and read human moves from the terminal for X-O by implementing setup_players() (creating HUMAN, RandomPlayer, or XOMinimaxPlayer objects) and get_human_move() (reading and validating coordinates and returning a bgf::Move<char>). 
+
+Connecting the Framework with Console and GUI
+
+Using the same X-O classes (XOBoard and XOMinimaxPlayer) without modifying BoardGame_Framework.h or inheriting from GameEngine<T>, we hook the framework up to both the console and the GUI: 
+• Console (main.cpp and XOConsoleUI): We create XOBoard and XOConsoleUI using std::shared_ptr, call ui->setup_players() to set up the two players (HUMAN, RANDOM, or AI), and pass them with the board and UI into bgf::GameEngine<char>. Then game.run() runs the console loop: it shows the board with get_display_matrix(), gets the move from get_human_move() for a human or choose_move() for AI/random, checks and applies it with submit_move() (updating the status and switching turns), and prints the final status message. 
+• GUI (XO-Windows.cpp): We set up a Windows GUI window and buttons and pass nullptr for the UI to bgf::GameEngine<char>, because the GUI handles drawing and events on its own. When a cell button is clicked, we call g_game->submit_move(...) for the human move and then g_game->step_ai() so the AI or random player takes its turn if it is next, updating the buttons, turn label, and status from get_display_matrix(), get_current_player(), get_status(), and get_status_message() without changing the game logic.
