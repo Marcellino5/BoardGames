@@ -1,6 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include "NumericalTictactoe.h"
+#include "MisèreTicTacToe.h"
 #include <iostream>
 
 #include "MemoryXO_Game.h"
@@ -9,6 +10,15 @@ void play_xo()
 {
     auto ui = std::make_shared<XOConsoleUI>();
     auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_MisèreTicTacToe()
+{
+    auto ui = std::make_shared<MisConsoleUI>();
+    auto board = std::make_shared<MisBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -45,6 +55,7 @@ int main()
                   << "1. Classic X-O (3x3)\n"
                   << "2. Memory X-O (3x3)\n"
                   << "3. Numerical Tic_Tac_Toe\n"
+                  << "4. MisèreTicTacToe\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -69,6 +80,9 @@ int main()
             break;
         case 3:
             play_NumericalTictactoe();
+            break;
+        case 4:
+            play_MisèreTicTacToe();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
