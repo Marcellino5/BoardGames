@@ -1,5 +1,4 @@
-#include <NumericalTictactoe.h>
-using namespace std;
+#include "NumericalTictactoe.h"
 
 //================Numerical_Board_class================
 Numerical_board::Numerical_board() : bgf::Board<int>(3, 3, BLANK) {}
@@ -22,7 +21,7 @@ bool Numerical_board::is_number_used(int number) const
 /*
 ===========Rule of Update_board===========
 1.is the move inside the coordinates.
-2.is the cell are empty.
+2.is the cell empty.
 3.is the number used or not.
 4.is it allowed to the player or not.
 ===========Rule of Update_board===========
@@ -37,7 +36,7 @@ bool Numerical_board::update_board(const bgf::Move<int> &move)
     {
         return false;
     }
-    if (number < 1 || number > 10)
+    if (number < 1 || number > 9)
     {
         return false;
     }
@@ -82,14 +81,12 @@ bool Numerical_board::undo_move(const bgf::Move<int> &move)
 ==========when the player win?==========
 1.there is 3 numbers in one line
 2.the sum of this 3 numbers equal 15
-3.the 3 numbers from the same category(odd or even)
 ==========when the player win?==========
 */
-/*old is_win version:*/
+
 bool Numerical_board::is_win(const bgf::Player<int> &player) const
 {
     int target = 15;
-    int player_symbol = player.get_symbol();
 
     // each Row
     for (int i = 0; i < 3; ++i)
@@ -97,11 +94,8 @@ bool Numerical_board::is_win(const bgf::Player<int> &player) const
         if (board[i][0] != BLANK && board[i][1] != BLANK && board[i][2] != BLANK)
         {
             int sum = board[i][0] + board[i][1] + board[i][2];
-            bool all_odd = board[i][0] % 2 != 0 && board[i][1] % 2 != 0 && board[i][2] % 2 != 0;
 
-            bool all_even = board[i][0] % 2 == 0 && board[i][1] % 2 == 0 && board[i][2] % 2 == 0;
-
-            if (sum == target && ((player_symbol == 1 && all_odd) || (player_symbol == 2 && all_even)))
+            if (sum == target)
             {
                 return true;
             }
@@ -114,11 +108,8 @@ bool Numerical_board::is_win(const bgf::Player<int> &player) const
         if (board[0][j] != BLANK && board[1][j] != BLANK && board[2][j] != BLANK)
         {
             int sum = board[0][j] + board[1][j] + board[2][j];
-            bool all_odd = board[0][j] % 2 != 0 && board[1][j] % 2 != 0 && board[2][j] % 2 != 0;
 
-            bool all_even = board[0][j] % 2 == 0 && board[1][j] % 2 == 0 && board[2][j] % 2 == 0;
-
-            if (sum == target && ((player_symbol == 1 && all_odd) || (player_symbol == 2 && all_even)))
+            if (sum == target)
             {
                 return true;
             }
@@ -129,9 +120,8 @@ bool Numerical_board::is_win(const bgf::Player<int> &player) const
     if (board[0][0] != BLANK && board[1][1] != BLANK && board[2][2] != BLANK)
     {
         int sum = board[0][0] + board[1][1] + board[2][2];
-        bool all_odd = board[0][0] % 2 != 0 && board[1][1] % 2 != 0 && board[2][2] % 2 != 0;
-        bool all_even = board[0][0] % 2 == 0 && board[1][1] % 2 == 0 && board[2][2] % 2 == 0;
-        if (sum == target && ((player_symbol == 1 && all_odd) || (player_symbol == 2 && all_even)))
+
+        if (sum == target)
         {
             return true;
         }
@@ -141,78 +131,13 @@ bool Numerical_board::is_win(const bgf::Player<int> &player) const
     if (board[0][2] != BLANK && board[1][1] != BLANK && board[2][0] != BLANK)
     {
         int sum = board[0][2] + board[1][1] + board[2][0];
-        bool all_odd = board[0][2] % 2 != 0 && board[1][1] % 2 != 0 && board[2][0] % 2 != 0;
-        bool all_even = board[0][2] % 2 == 0 && board[1][1] % 2 == 0 && board[2][0] % 2 == 0;
-        if (sum == target && ((player_symbol == 1 && all_odd) || (player_symbol == 2 && all_even)))
+        if (sum == target)
         {
             return true;
         }
     }
-
     return false;
 }
-
-// bool Numerical_board::check_win(int x, int y, int x1, int y1, int x2, int y2, int player_symbol) const
-// {
-//     int first = board[x][y];
-//     int second = board[x1][y1];
-//     int third = board[x2][y2];
-
-//     if (first == BLANK || second == BLANK || third == BLANK)
-//     {
-//         return false;
-//     }
-//     if (first + second + third < 15)
-//     {
-//         return false;
-//     }
-//     if (player_symbol == 1)
-//     {
-//         return first % 2 != 0 || second % 2 != 0 || third % 2 != 0;
-//     }
-//     if (player_symbol == 2)
-//     {
-//         return first % 2 == 0 || second % 2 == 0 || third % 2 == 0;
-//     }
-//     return false;
-// }
-
-// bool Numerical_board::is_win(const bgf::Player<int> &player) const
-// {
-//     int player_symbol = player.get_symbol();
-
-//     // each Row
-//     for (int i = 0; i < 3; ++i)
-//     {
-//         if (check_win(i, 0, i, 1, i, 2, player_symbol))
-//         {
-//             return true;
-//         }
-//     }
-
-//     // each Column
-//     for (int j = 0; j < 3; ++j)
-//     {
-//         if (check_win(0, j, 1, j, 2, j, player_symbol))
-//         {
-//             return true;
-//         }
-//     }
-
-//     // main diagonal
-//     if (check_win(0, 0, 1, 1, 2, 2, player_symbol))
-//     {
-//         return true;
-//     }
-
-//     // secondary diagonal
-//     if (check_win(0, 2, 1, 1, 2, 0, player_symbol))
-//     {
-//         return true;
-//     }
-
-//     return false;
-// }
 
 //=============is draw=============
 bool Numerical_board::is_draw(const bgf::Player<int> &player) const
@@ -238,7 +163,7 @@ vector<bgf::Move<int>> Numerical_board::get_valid_moves(int symbol) const
             {
                 continue;
             }
-            for (int number = 1; number <= 10; ++number)
+            for (int number = 1; number <= 9; ++number)
             {
                 if (is_number_used(number))
                 {
@@ -270,12 +195,20 @@ int NumericalMinimaxPlayer::minimax(bgf::Board<int> &sim_board, int depth, bool 
     bgf::Player<int> self_probe(this->get_name(), this->get_symbol(), bgf::PlayerType::AI);
     bgf::Player<int> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
 
-    if (sim_board.is_win(self_probe))
-        return 10 - depth;
-    if (sim_board.is_win(opp_probe))
-        return depth - 10;
+    bool won = sim_board.is_win(self_probe) || sim_board.is_win(opp_probe);
+    if (won) {
+        bool lastMoverIsMe = (sim_board.get_n_moves()%2 == 1) == (this->symbol == 1);
+        return lastMoverIsMe ? 10 - depth : depth - 10;
+    }
+
     if (sim_board.is_draw(self_probe))
         return 0;
+
+    //Stop the search at depth 4
+    //Without a limit, it passes a billion possible positions so it never returns
+    // 0 means the position is not decided yet
+    if (depth>=4) return 0;
+
 
     if (is_maximizing)
     {
@@ -341,7 +274,7 @@ optional<bgf::Move<int>> NumericalMinimaxPlayer::choose_move()
     return best_move;
 }
 
-// ==================== MemoryXOConsoleUI ====================
+// ==================== NumericalXOConsoleUI ====================
 
 NumericalConsoleUI::NumericalConsoleUI()
     : bgf::ConsoleUI<int>(3)
@@ -379,13 +312,13 @@ std::optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Play
     int x, y, number;
     std::cout << "\n"
               << player.get_name() << " (" << player.get_symbol()
-              << "), enter x and y (0 to 2): ";
+              << "), enter x and y (0 to 2) followed by your number (ex: 0 0 6): ";
 
-    while (!(std::cin >> x >> y >> number) || x < 0 || x > 2 || y < 0 || y > 2 || number < 1 || number > 10)
+    while (!(std::cin >> x >> y >> number) || x < 0 || x > 2 || y < 0 || y > 2 || number < 1 || number > 9)
     {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+        std::cout << "Invalid input. Please enter two numbers between 0 and 2 followed by your number(ex: 0 0 6):";
     }
 
     return bgf::Move<int>(x, y, number);

@@ -1,5 +1,6 @@
 #pragma once
 #include "BoardGame_Framework.h"
+using namespace std;
 
 /*
 ================Game Rules================
@@ -22,7 +23,6 @@ class Numerical_board : public bgf::Board<int>
 {
     static constexpr int BLANK = 0;
     bool is_number_used(int number) const; // it checks if i used this number befor or not.
-    bool check_win(int x, int y, int x1, int y1, int x2, int y2, int player_symbol) const;
 
 public:
     Numerical_board();
