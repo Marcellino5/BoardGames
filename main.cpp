@@ -1,7 +1,7 @@
 #include "BoardGame_Framework.h"
 #include "XO_Game.h"
 #include <iostream>
-
+#include"PyramidXO.h"
 #include "MemoryXO_Game.h"
 
 void play_xo() {
@@ -21,7 +21,14 @@ void play_memory() {
     bgf::GameEngine<char> game(board,players,ui);
     game.run();
 }
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidXOConsoleUI>();
+    auto board = std::make_shared<PyramidXOBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -48,6 +55,7 @@ int main() {
         case 2:
             play_memory();
             break;
+
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
