@@ -207,12 +207,6 @@ int DiamondMinimaxPlayer::minimax(bgf::Board<char> &sim_board, int depth, bool i
             {1, -1} // Diagonal: top-right to bottom-left
         };
 
-        // Track whether each player has an uncontested 3-line or 4-line in each direction.
-        bool ai_three[4] = {false};
-        bool ai_four[4] = {false};
-        bool opp_three[4] = {false};
-        bool opp_four[4] = {false};
-
         // Visit every cell as a possible starting point
         for (int i = 0; i < sim_board.get_rows(); ++i)
         {
