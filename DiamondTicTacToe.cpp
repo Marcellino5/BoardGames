@@ -185,20 +185,142 @@ int DiamondMinimaxPlayer::minimax(bgf::Board<char> &sim_board, int depth, bool i
 
     if (sim_board.is_win(self_probe))
     {
-        return 10 - depth;
+        return 100 - depth;
     }
     if (sim_board.is_win(opp_probe))
     {
-        return depth - 10;
+        return depth - 100;
     }
     if (sim_board.is_draw(self_probe))
     {
         return 0;
     }
 
-    if (depth >= 4)
+    auto evaluate = [&]()
     {
-        return 0;
+        int score = 0;
+
+        int directions[4][2] = {
+            {0, 1}, // Horizontal: left to right
+            {1, 0}, // Vertical: top to bottom
+            {1, 1}, // Diagonal: top-left to bottom-right
+            {1, -1} // Diagonal: top-right to bottom-left
+        };
+
+        // Track whether each player has an uncontested 3-line or 4-line in each direction.
+        bool ai_three[4] = {false};
+        bool ai_four[4] = {false};
+        bool opp_three[4] = {false};
+        bool opp_four[4] = {false};
+
+        // Visit every cell as a possible starting point
+        for (int i = 0; i < sim_board.get_rows(); ++i)
+        {
+            for (int j = 0; j < sim_board.get_columns(); ++j)
+            {
+
+                for (int d = 0; d < 4; ++d)
+                {
+
+                    int dx = directions[d][0];
+                    int dy = directions[d][1];
+                    int ai_count = 0;
+                    int opp_count = 0;
+
+                    bool valid_cell = true;
+
+                    for (int k = 0; k < 3; ++k)
+                    {
+                        int x = i + k * dx;
+                        int y = j + k * dy;
+
+                        if (!sim_board.in_bounds(x, y))
+                        {
+                            valid_cell = false;
+                            break;
+                        }
+
+                        char cell = sim_board.get_cell(x, y);
+                        if (cell == '#')
+                        {
+                            valid_cell = false;
+                            break;
+                        }
+                        if (cell == this->symbol)
+                        {
+                            ++ai_count;
+                        }
+                        else if (cell == opponent_symbol())
+                        {
+                            ++opp_count;
+                        }
+                    }
+
+                    if (valid_cell)
+                    {
+                        if (ai_count > 0 && opp_count == 0)
+                        {
+                            score += (ai_count == 1) ? 2 : 12;
+                        }
+
+                        else if (opp_count > 0 && ai_count == 0)
+                        {
+                            score -= (opp_count == 1) ? 2 : 12;
+                        }
+                    }
+                    ai_count = 0;
+                    opp_count = 0;
+
+                    valid_cell = true;
+
+                    for (int k = 0; k < 4; ++k)
+                    {
+                        int x = i + k * dx;
+                        int y = j + k * dy;
+
+                        if (!sim_board.in_bounds(x, y))
+                        {
+                            valid_cell = false;
+                            break;
+                        }
+
+                        char cell = sim_board.get_cell(x, y);
+                        if (cell == '#')
+                        {
+                            valid_cell = false;
+                            break;
+                        }
+                        if (cell == this->symbol)
+                        {
+                            ++ai_count;
+                        }
+                        else if (cell == opponent_symbol())
+                        {
+                            ++opp_count;
+                        }
+                    }
+
+                    if (valid_cell)
+                    {
+                        if (ai_count > 0 && opp_count == 0)
+                        {
+                            score += (ai_count == 1) ? 2 : 12;
+                        }
+
+                        else if (opp_count > 0 && ai_count == 0)
+                        {
+                            score -= (opp_count == 1) ? 2 : 12;
+                        }
+                    }
+                }
+            }
+        }
+        return score;
+    };
+
+    if (depth >= 3)
+    {
+        return evaluate();
     }
 
     if (is_maximizing)
