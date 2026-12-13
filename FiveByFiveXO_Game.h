@@ -1,0 +1,48 @@
+#pragma once
+#include "BoardGame_Framework.h"
+
+//Game Rules:
+// Players take turns placing their mark in an empty square until only one square remains empty.
+// This results in a total of 24 moves (12 for each player).
+
+
+// ==================== 5x5XOBoard ====================
+
+class FiveByFiveXOBoard : public bgf::Board<char> {
+private:
+    static constexpr char BLANK = ' ';;
+
+public:
+    FiveByFiveXOBoard();
+
+    bool update_board(const bgf::Move<char>& move) override;
+    bool undo_move(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+    int countTriples(char symbol) const;
+    bool is_lose(const bgf::Player<char> &player) const override;
+
+    std::unique_ptr<bgf::Board<char>> clone() const override;
+    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+};
+
+// ==================== 5x5XOMinimaxPlayer ====================
+
+class FiveByFiveXOMinimaxPlayer : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+    int minimax(FiveByFiveXOBoard& sim_board, int depth, bool is_maximizing) const;
+
+public:
+    FiveByFiveXOMinimaxPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};
+
+class FiveByFiveXOConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    FiveByFiveXOConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+};
