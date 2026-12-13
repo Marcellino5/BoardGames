@@ -3,6 +3,7 @@
 #include "NumericalTictactoe.h"
 #include <iostream>
 
+#include "FiveByFiveXO_Game.h"
 #include "MemoryXO_Game.h"
 
 void play_xo()
@@ -35,6 +36,14 @@ void play_NumericalTictactoe()
     game.run();
 }
 
+void play_FiveByFive() {
+    auto ui = std::make_shared<FiveByFiveXOConsoleUI>();
+    auto board = std::make_shared<FiveByFiveXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 int main()
 {
     while (true)
@@ -45,6 +54,7 @@ int main()
                   << "1. Classic X-O (3x3)\n"
                   << "2. Memory X-O (3x3)\n"
                   << "3. Numerical Tic_Tac_Toe\n"
+                  << "4. 5x5 X-O\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -69,6 +79,9 @@ int main()
             break;
         case 3:
             play_NumericalTictactoe();
+            break;
+        case 4:
+            play_FiveByFive();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

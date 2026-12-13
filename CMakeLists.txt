@@ -14,4 +14,6 @@ add_executable(board_games
         MemoryXO_Game.cpp
         MemoryXO_Game.h
         NumericalTictactoe.h
-        NumericalTictactoe.cpp)
+        NumericalTictactoe.cpp
+        FiveByFiveXO_Game.cpp
+        FiveByFiveXO_Game.h)
