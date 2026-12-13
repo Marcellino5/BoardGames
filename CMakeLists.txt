@@ -18,4 +18,6 @@ add_executable(board_games
         MisèreTicTacToe.h
         MisèreTicTacToe.cpp
         DiamondTicTacToe.cpp
-        DiamondTicTacToe.h)
+        DiamondTicTacToe.h
+        Infinity_Tic_Tac_Toe.h
+        Infinity_Tic_Tac_Toe.cpp)
