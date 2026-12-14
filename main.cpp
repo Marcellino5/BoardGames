@@ -3,6 +3,7 @@
 #include "NumericalTictactoe.h"
 #include <iostream>
 
+#include "FourInARow_Game.h"
 #include "MemoryXO_Game.h"
 #include "SUS_Game.h"
 
@@ -45,6 +46,17 @@ void play_SUS()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_FourInARow()
+{
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -56,6 +68,7 @@ int main()
                   << "2. Memory X-O (3x3)\n"
                   << "3. Numerical Tic_Tac_Toe\n"
                   << "4. SUS\n"
+                  << "5. Four_in_a_row\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -83,6 +96,9 @@ int main()
             break;
         case 4:
             play_SUS();
+            break;
+        case 5:
+            play_FourInARow();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

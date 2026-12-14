@@ -16,4 +16,6 @@ add_executable(board_games
         NumericalTictactoe.h
         NumericalTictactoe.cpp
         SUS_Game.h
-        SUS_Game.cpp)
+        SUS_Game.cpp
+        FourInARow_Game.h
+        FourInARow_Game.cpp)
