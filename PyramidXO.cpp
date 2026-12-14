@@ -52,17 +52,15 @@ bool PyramidXOBoard::undo_move(const bgf::Move<char>& move) {
 bool PyramidXOBoard::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
-	return (board[0][2] == s && board[1][1] == s && board[2][0] == s) ||   //for diagonal(from top to bottom left)
-		(board[2][4] == s && board[1][3] == s && board[0][2] == s) ||    //for diagonal (from bottom to top right)
-		(board[1][1] == s && board[1][2] == s && board[1][3] == s) ||   //for horizontal( the second row)
-		(board[0][2] == s && board[1][2] == s && board[2][2] == s);     //for vertical (the middle column)
-
     for (int j = 0; j < 3; ++j) {
 		if (board[2][j] == s && board[2][j + 1] == s && board[2][j + 2] == s) {     //for horizontal (the bottom row)
             return true;
         }
     }
-
+return (board[0][2] == s && board[1][1] == s && board[2][0] == s) ||   //for diagonal(from top to bottom left)
+		(board[2][4] == s && board[1][3] == s && board[0][2] == s) ||    //for diagonal (from bottom to top right)
+		(board[1][1] == s && board[1][2] == s && board[1][3] == s) ||   //for horizontal( the second row)
+		(board[0][2] == s && board[1][2] == s && board[2][2] == s);     //for vertical (the middle column)
     
 }
 
@@ -92,7 +90,7 @@ std::vector<bgf::Move<char>> PyramidXOBoard::get_valid_moves(char symbol) const 
 // ==================== PyramidXOMinimaxPlayer ====================
 
 PyramidXOMinimaxPlayer::PyramidXOMinimaxPlayer(std::string name, char symbol)       //didnot change any thing in this function because
-                                                                                    //the draw condition is the same as the original XO game
+                                                                                    //it's the  same as the original XO game
     : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
 }
 
