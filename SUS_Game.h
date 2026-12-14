@@ -22,7 +22,7 @@ private:
     // score the done S-U-S sequence to prevent GE from adding points twice.
     std::vector<std::vector<std::pair<int, int>>> sus_Seq;
 
-    void checkLine(const std::vector<std::pair<int, int>>& line, char sympol);
+    void checkLine(const std::vector<std::pair<int, int>>& line, char symbol);
 public:
     SUSBoard();
 
@@ -33,6 +33,24 @@ public:
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
+    int get_S_score() const;
+    int get_U_score() const;
+};
+
+class SUSMiniMaxPlayer : public bgf::Player<char> {
+private:
+    char AIsymbol;
+    char OppSymbol;
+
+    // The branch evaluation.
+    int evaluate(const SUSBoard& board) const;
+
+    // Minimax algorithm backtracking function.
+    int minimax(SUSBoard board, int depth, bool isMaximizing);
+public:
+    SUSMiniMaxPlayer(const std::string& name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class SUSConsoleUI : public bgf::ConsoleUI<char> {
