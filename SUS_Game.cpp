@@ -175,6 +175,7 @@ std::optional<bgf::Move<char> > SUSMiniMaxPlayer::choose_move() {
 
     // 3. Get all valid moves to evaluate.
     std::vector<bgf::Move<char>> validMoves = sus_board.get_valid_moves(this->symbol);
+    if (validMoves.empty()) return std::nullopt;
 
     // 4. Initialize best score & best move.
     int bestScore = INT_MIN;
@@ -235,3 +236,4 @@ std::optional<bgf::Move<char>> SUSConsoleUI::get_human_move(const bgf::Player<ch
 
     return bgf::Move<char>(x, y, player.get_symbol());
 }
+
