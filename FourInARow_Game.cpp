@@ -308,3 +308,24 @@ std::optional<bgf::Move<char>> FourInARowConsoleUI::get_human_move(const bgf::Pl
 
     return bgf::Move<char>(0, y, player.get_symbol());
 }
+
+// Overrides default ConsoleUI board rendering to align column indices (0-6)
+void FourInARowConsoleUI::display_board_matrix(const std::vector<std::vector<char> > &matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+
+    std::cout << "\n    ";
+    for (int j = 0; j < cols; ++j)
+        std::cout << std::setw(cell_width) << j << "  ";
+    std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << std::setw(2) << i << " |";
+        for (int j = 0; j < cols; ++j)
+            std::cout << std::setw(cell_width) << matrix[i][j] << " |";
+        std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+    }
+    std::cout << std::endl;
+}
