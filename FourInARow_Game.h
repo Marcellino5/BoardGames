@@ -4,6 +4,7 @@
 #include <array>
 #include <algorithm>
 #include <limits>
+#include <climits>
 
 
 class FourInARowBoard : public bgf::Board<char> {
@@ -13,6 +14,7 @@ private:
 public:
     FourInARowBoard();
 
+    bool has_four_in_a_row(char symbol) const;
     bool update_board(const bgf::Move<char> &move) override;
     bool is_win(const bgf::Player<char> &player) const override;
     bool is_lose(const bgf::Player<char> &player) const override;
@@ -20,6 +22,21 @@ public:
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
+};
+
+class FourInARowMiniMaxPlayer : public bgf::Player<char> {
+private:
+    char AISymbol;
+    char oppSymbol;
+    static constexpr int MAX_DEPTH = 5;
+
+    int evaluate_window(char c1, char c2, char c3, char c4) const;
+    int evaluate_board(const FourInARowBoard& board) const;
+    int minimax(FourInARowBoard board, int depth, int alpha, int beta, bool isMaximizing);
+
+public:
+    FourInARowMiniMaxPlayer(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class FourInARowConsoleUI : public bgf::ConsoleUI<char> {
