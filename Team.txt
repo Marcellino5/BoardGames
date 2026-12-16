@@ -1,0 +1,26 @@
+Team Details
+
+Course: CS213 - Object Oriented Programming
+Section: S13,14
+
+Team Members:
+
+1. Name: Nour Shadi Ghazi Abu Ghazza 
+   Student ID: 20253030 
+   Email: 20253030@stud.fci-cu.edu.eg
+
+2. Name: Marcellino Sameh
+   Student ID: 20250514
+   Email: 20250514@stud.fci-cu.edu.eg
+
+
+3. Name: Youssef Mohammed Khalil
+   Student ID: 20250785
+   Email: 20250785@stud.fci-cu.edu.eg
+
+
+4. Name: Fady Isaac
+   Student ID: 20250457
+   Email: 20250457@stud.fci-cu.edu.eg
+
+

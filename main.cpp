@@ -2,6 +2,7 @@
 #include "XO_Game.h"
 #include "NumericalTictactoe.h"
 #include <iostream>
+#include"PyramidXO.h"
 
 #include "FourInARow_Game.h"
 #include "MemoryXO_Game.h"
@@ -46,7 +47,16 @@ void play_SUS()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidXOConsoleUI>();
+    auto board = std::make_shared<PyramidXOBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+int main() {
+    while (true) {
 void play_FourInARow()
 {
     auto ui = std::make_shared<FourInARowConsoleUI>();
@@ -91,6 +101,7 @@ int main()
         case 2:
             play_memory();
             break;
+
         case 3:
             play_NumericalTictactoe();
             break;
