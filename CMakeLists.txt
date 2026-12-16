@@ -18,6 +18,10 @@ add_executable(board_games
         MemoryXO_Game.h
         NumericalTictactoe.h
         NumericalTictactoe.cpp
+        FiveByFiveXO_Game.cpp
+        FiveByFiveXO_Game.h
+        WordXO_Game.cpp
+        WordXO_Game.h)
         MisèreTicTacToe.h
         MisèreTicTacToe.cpp
         DiamondTicTacToe.cpp

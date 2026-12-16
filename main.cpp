@@ -5,6 +5,9 @@
 #include <iostream>
 #include"PyramidXO.h"
 
+#include "FiveByFiveXO_Game.h"
+#include "MemoryXO_Game.h"
+#include "WordXO_Game.h"
 #include "FourInARow_Game.h"
 #include "MemoryXO_Game.h"
 #include "SUS_Game.h"
@@ -48,6 +51,9 @@ void play_NumericalTictactoe()
     game.run();
 }
 
+void play_FiveByFive() {
+    auto ui = std::make_shared<FiveByFiveXOConsoleUI>();
+    auto board = std::make_shared<FiveByFiveXOBoard>();
 void play_SUS()
 {
     auto ui = std::make_shared<SUSConsoleUI>();
@@ -57,6 +63,10 @@ void play_SUS()
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+
+void play_word() {
+    auto ui = std::make_shared<WordXOConsoleUI>();
+    auto board = std::make_shared<WordXOBoard>();
 void play_pyramid() {
     auto ui = std::make_shared<PyramidXOConsoleUI>();
     auto board = std::make_shared<PyramidXOBoard>();
@@ -87,6 +97,8 @@ int main()
                   << "1. Classic X-O (3x3)\n"
                   << "2. Memory X-O (3x3)\n"
                   << "3. Numerical Tic_Tac_Toe\n"
+                  << "4. 5x5 X-O\n"
+                  << "5. Word X-O\n"
                   << "4. MisèreTicTacToe\n"
                   << "4. SUS\n"
                   << "5. Four_in_a_row\n"
@@ -117,6 +129,10 @@ int main()
             play_NumericalTictactoe();
             break;
         case 4:
+            play_FiveByFive();
+            break;
+        case 5:
+            play_word();
             play_MisèreTicTacToe();
             play_SUS();
             break;
