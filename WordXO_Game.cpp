@@ -10,6 +10,8 @@ const std::set<std::string> &WordXOBoard::dictionary() {
     //static to keep the same set
     static std::set<std::string> words;
 
+    if (!words.empty()) return words;
+
     std::ifstream infile;
     std::string filename = "../dic.txt";
     infile.open(filename.c_str());
@@ -124,8 +126,11 @@ bool WordXOBoard::is_draw(const bgf::Player<char>& player) const {
 
 
 std::vector<bgf::Move<char>> WordXOBoard::get_valid_moves(char symbol) const {
+    //Ignore the symbol here as players choose a letter each turn, so every empty cell has 26 possible moves
+    //which may be any letter A-Z
+
     std::vector<bgf::Move<char>> moves;
-    moves.reserve(9 - n_moves);
+    moves.reserve((9 - n_moves)*26);
 
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
@@ -172,7 +177,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> WordXOConsoleUI::setup_players
 std::optional<bgf::Move<char>> WordXOConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     char letter;
-    std::cout << "enter x,y and a letter: ";
+    std::cout << "\n" << player.get_name() << ", enter x and y (0 to 2) followed by a letter: ";
 
     while (!(std::cin >> x >> y >> letter) || x < 0 || x > 2 || y < 0 || y > 2 ||
            !std::isalpha(static_cast<unsigned char>(letter))) {

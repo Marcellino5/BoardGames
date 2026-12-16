@@ -67,19 +67,11 @@ int FiveByFiveXOBoard::countTriples(char symbol) const {
 }
 
 bool FiveByFiveXOBoard::is_win(const bgf::Player<char>& player) const {
+    if (n_moves<24) return false;
     char s = player.get_symbol();
     char opponent = (player.get_symbol()=='X'? 'O': 'X');
-    int score = 0;
-    int oppScore = 0;
-
-
-    //is win stays false before move 24
-
-    if (n_moves==24) {
-        score = countTriples(s);
-        oppScore = countTriples(opponent);
-    }
-
+    int score = countTriples(s);
+    int oppScore = countTriples(opponent);
     return (score>oppScore);
 }
 
@@ -126,13 +118,11 @@ char FiveByFiveXOMinimaxPlayer::opponent_symbol() const {
 }
 
 int FiveByFiveXOMinimaxPlayer::minimax(FiveByFiveXOBoard& sim_board, int depth, bool is_maximizing) const {
-    bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
-    bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
 
 
-    if (sim_board.is_win(self_probe)) return 25 - depth;
-    if (sim_board.is_win(opp_probe)) return depth - 25;
-    if (sim_board.is_draw(self_probe)) return 0;
+    if (sim_board.is_win(*this)) return 25 - depth;
+    if (sim_board.is_lose(*this)) return depth - 25;
+    if (sim_board.is_draw(*this)) return 0;
 
     //Depth limit
     //a full game is 24 moves deep which is too many to search which takes a lot of time
@@ -237,4 +227,24 @@ std::optional<bgf::Move<char>> FiveByFiveXOConsoleUI::get_human_move(const bgf::
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());
+}
+
+void FiveByFiveXOConsoleUI::display_board_matrix(const std::vector<std::vector<char> > &matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+
+    std::cout << "\n    ";
+    for (int j = 0; j < cols; ++j)
+        std::cout << std::setw(cell_width) << j << "  ";
+    std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << std::setw(2) << i << " |";
+        for (int j = 0; j < cols; ++j)
+            std::cout << std::setw(cell_width) << matrix[i][j] << " |";
+        std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+    }
+    std::cout << std::endl;
 }
