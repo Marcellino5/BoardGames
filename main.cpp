@@ -3,8 +3,11 @@
 #include "NumericalTictactoe.h"
 #include "MisèreTicTacToe.h"
 #include <iostream>
+#include"PyramidXO.h"
 
+#include "FourInARow_Game.h"
 #include "MemoryXO_Game.h"
+#include "SUS_Game.h"
 
 void play_xo()
 {
@@ -45,6 +48,35 @@ void play_NumericalTictactoe()
     game.run();
 }
 
+void play_SUS()
+{
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidXOConsoleUI>();
+    auto board = std::make_shared<PyramidXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+int main() {
+    while (true) {
+void play_FourInARow()
+{
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main()
 {
     while (true)
@@ -56,6 +88,8 @@ int main()
                   << "2. Memory X-O (3x3)\n"
                   << "3. Numerical Tic_Tac_Toe\n"
                   << "4. MisèreTicTacToe\n"
+                  << "4. SUS\n"
+                  << "5. Four_in_a_row\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -78,11 +112,16 @@ int main()
         case 2:
             play_memory();
             break;
+
         case 3:
             play_NumericalTictactoe();
             break;
         case 4:
             play_MisèreTicTacToe();
+            play_SUS();
+            break;
+        case 5:
+            play_FourInARow();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

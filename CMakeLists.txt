@@ -12,6 +12,9 @@ add_executable(board_games
         XO_Game.cpp
         XO_Game.h
         MemoryXO_Game.cpp
+            MemoryXO_Game.h  
+            PyramidXO.cpp
+            PyramidXO.h)
         MemoryXO_Game.h
         NumericalTictactoe.h
         NumericalTictactoe.cpp
@@ -21,3 +24,7 @@ add_executable(board_games
         DiamondTicTacToe.h
         Infinity_Tic_Tac_Toe.h
         Infinity_Tic_Tac_Toe.cpp)
+        SUS_Game.h
+        SUS_Game.cpp
+        FourInARow_Game.h
+        FourInARow_Game.cpp)
