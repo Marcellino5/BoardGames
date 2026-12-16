@@ -58,9 +58,26 @@ bool MisBoard::is_win(const bgf::Player<char> &player) const
            (board[0][2] == opponent && board[1][1] == opponent && board[2][0] == opponent);
 }
 
+bool MisBoard::is_lose(const bgf::Player<char> &player) const
+{
+    const char symbol = player.get_symbol();
+
+    for (int i = 0; i < 3; ++i)
+    {
+        if ((board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) ||
+            (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol))
+        {
+            return true;
+        }
+    }
+
+    return (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) ||
+           (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol);
+}
+
 bool MisBoard::is_draw(const bgf::Player<char> &player) const
 {
-    return n_moves == 9 && !is_lose(player);
+    return n_moves == 9 && !is_win(player);
 }
 
 std::unique_ptr<bgf::Board<char>> MisBoard::clone() const
