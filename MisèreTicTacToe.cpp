@@ -120,9 +120,9 @@ int MisMinimaxPlayer::minimax(bgf::Board<char> &sim_board, int depth, bool is_ma
     bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
     bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
 
-    if (sim_board.is_win(self_probe))
+    if (sim_board.is_lose(opp_probe))
         return 10 - depth;
-    if (sim_board.is_win(opp_probe))
+    if (sim_board.is_lose(self_probe))
         return depth - 10;
     if (sim_board.is_draw(self_probe))
         return 0;
