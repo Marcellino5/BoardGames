@@ -18,6 +18,12 @@ add_executable(board_games
         MemoryXO_Game.h
         NumericalTictactoe.h
         NumericalTictactoe.cpp
+        MisèreTicTacToe.h
+        MisèreTicTacToe.cpp
+        DiamondTicTacToe.cpp
+        DiamondTicTacToe.h
+        Infinity_Tic_Tac_Toe.h
+        Infinity_Tic_Tac_Toe.cpp)
         SUS_Game.h
         SUS_Game.cpp
         FourInARow_Game.h
